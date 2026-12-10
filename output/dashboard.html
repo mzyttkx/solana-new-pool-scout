@@ -53,31 +53,31 @@
 <div class="wrap">
   <h1>🔭 Solana New-Pool Scout</h1>
   <p class="lede">An autonomous agent that scouts newly created Solana DEX pools, scores each one with a fully transparent risk model, and writes a sourced due-diligence memo per token. Every number below traces to a CoinGecko API field — expand any breakdown to see the exact input and formula behind each point.</p>
-  <div class="demo-banner">DEMO DATA — this dashboard was generated from bundled sample fixtures, not live market data. Run with a CoinGecko API key for live results.</div>
-  <p class="source">Generated 2026-12-10T06:00:00.000Z · Source: <code>GET /onchain/networks/solana/new_pools?include=base_token,quote_token,dex</code> fetched 2026-12-10T06:00:00.000Z (demo) · Token checks: <code>GET /onchain/networks/solana/tokens/{address}/info</code></p>
+  
+  <p class="source">Generated 2026-12-10T07:28:00.796Z · Source: <code>GET /onchain/networks/solana/new_pools?include=base_token,quote_token,dex&amp;page=2</code> fetched 2026-12-10T07:28:00.796Z (live-pro) · Token checks: <code>GET /onchain/networks/solana/tokens/{address}/info</code></p>
   
   <article class="card">
     <header>
       <div class="rank">#1</div>
       <div class="title">
-        <h3>LEDGERX <span class="pair">LEDGERX / SOL</span></h3>
-        <p class="sub">Meteora · Solana · pool <code>PoolScoutD4444444444444444444444444444444</code></p>
+        <h3>LAMPORT <span class="pair">LAMPORT / SOL</span></h3>
+        <p class="sub">FluxBeam · Solana · pool <code>EJSLsheHX5T2z192RBTiWorazRunc3XUUht9DWqJewgD</code></p>
       </div>
-      <div class="score good">
-        <div class="score-num">100</div>
-        <div class="score-label">Lower risk</div>
-        <div class="bar"><span style="width:100%"></span></div>
+      <div class="score warn">
+        <div class="score-num">48.8</div>
+        <div class="score-label">Elevated risk</div>
+        <div class="bar"><span style="width:48.8%"></span></div>
       </div>
     </header>
     <div class="metrics">
-      <div><span>Liquidity</span><strong>$412,601</strong></div>
-      <div><span>24h volume</span><strong>$128,300</strong></div>
-      <div><span>Price</span><strong>$0.0521</strong></div>
-      <div><span>1h / 24h</span><strong>+0.8% / +4.2%</strong></div>
-      <div><span>Age</span><strong>34.9h</strong></div>
-      <div><span>FDV</span><strong>$5,210,000</strong></div>
+      <div><span>Liquidity</span><strong>$92,447</strong></div>
+      <div><span>24h volume</span><strong>$184</strong></div>
+      <div><span>Price</span><strong>$0.000108</strong></div>
+      <div><span>1h / 24h</span><strong>+29.5% / +29.5%</strong></div>
+      <div><span>Age</span><strong>0.0h</strong></div>
+      <div><span>FDV</span><strong>$98,156</strong></div>
     </div>
-    <p class="noflags">No hard risk flags triggered.</p>
+    <ul class="flags"><li>⚠️ Pool younger than 1 hour (0.04h)</li></ul>
     <details>
       <summary>Score breakdown — every point traced to its source value</summary>
       <table>
@@ -85,344 +85,68 @@
         <tbody>
         <tr>
           <td>Liquidity depth</td>
-          <td class="pts">25 / 25</td>
-          <td>reserve_in_usd = $412,601</td>
+          <td class="pts">24.6 / 25</td>
+          <td>reserve_in_usd = $92,447</td>
           <td class="formula">25 × clamp(log10(liquidity / $1,000) / 2, 0, 1)</td>
         </tr>
         <tr>
           <td>Pool age</td>
-          <td class="pts">15 / 15</td>
-          <td>pool age = 34.9h (created 2026-12-08T19:05:00.000Z)</td>
+          <td class="pts">0 / 15</td>
+          <td>pool age = 0.0h (created 2026-12-10T07:25:36Z)</td>
           <td class="formula">15 × clamp(ageHours / 24, 0, 1)</td>
         </tr>
         <tr>
           <td>Volume / liquidity flow</td>
-          <td class="pts">20 / 20</td>
-          <td>volume_h24 / liquidity = 0.31 ($128,300 / $412,601)</td>
+          <td class="pts">4 / 20</td>
+          <td>volume_h24 / liquidity = 0.00 ($184 / $92,447)</td>
           <td class="formula">bands: &lt;0.05→4, &lt;0.2→12, &lt;1→20, &lt;3→16, &lt;8→8, ≥8→3 (wash-trading suspicion); capped at 4 when 24h volume &lt; $1,000</td>
         </tr>
         <tr>
           <td>Price volatility</td>
-          <td class="pts">15 / 15</td>
-          <td>price change 1h = 0.8%, 24h = 4.2% (worst scaled move 1.1%, 1228 txns/24h)</td>
+          <td class="pts">8 / 15</td>
+          <td>price change 1h = 29.469%, 24h = 29.469% (worst scaled move 29.5%, 10 txns/24h)</td>
           <td class="formula">worst = max(|1h|, |24h|/4); bands: ≤5%→15, ≤15%→12, ≤30%→8, ≤60%→4, else→1; capped at 5 when &lt;10 txns/24h</td>
         </tr>
         <tr>
           <td>Holder concentration</td>
-          <td class="pts">15 / 15</td>
-          <td>top-10 holders own 12.6% across 5,120 holders</td>
-          <td class="formula">bands: ≤20%→15, ≤35%→11, ≤50%→7, ≤70%→3, else→0</td>
+          <td class="pts">excluded</td>
+          <td>input unavailable from API</td>
+          <td class="formula">component excluded; total renormalized</td>
         </tr>
         <tr>
           <td>Contract security flags</td>
-          <td class="pts">10 / 10</td>
-          <td>mint authority renounced (+4); freeze authority renounced (+3); not flagged as honeypot (+3)</td>
-          <td class="formula">mint renounced +4, freeze renounced +3, not honeypot +3</td>
+          <td class="pts">excluded</td>
+          <td>input unavailable from API</td>
+          <td class="formula">component excluded; total renormalized</td>
         </tr></tbody>
       </table>
-      <p class="coverage">Model coverage 100% — unavailable inputs are excluded and the total renormalized, never estimated.</p>
+      <p class="coverage">Model coverage 75% — unavailable inputs are excluded and the total renormalized, never estimated.</p>
     </details>
-    <p class="memo-link">📄 <a href="memos/ledgerx-TokenL.md">Full due-diligence memo (Markdown)</a></p>
+    <p class="memo-link">📄 <a href="memos/lamport-JXZpym.md">Full due-diligence memo (Markdown)</a></p>
   </article>
 
   <article class="card">
     <header>
       <div class="rank">#2</div>
       <div class="title">
-        <h3>ORBIT <span class="pair">ORBIT / SOL</span></h3>
-        <p class="sub">Raydium · Solana · pool <code>PoolScoutA1111111111111111111111111111111</code></p>
-      </div>
-      <div class="score good">
-        <div class="score-num">98.6</div>
-        <div class="score-label">Lower risk</div>
-        <div class="bar"><span style="width:98.6%"></span></div>
-      </div>
-    </header>
-    <div class="metrics">
-      <div><span>Liquidity</span><strong>$184,251</strong></div>
-      <div><span>24h volume</span><strong>$96,240</strong></div>
-      <div><span>Price</span><strong>$0.004812</strong></div>
-      <div><span>1h / 24h</span><strong>+2.4% / +18.6%</strong></div>
-      <div><span>Age</span><strong>21.8h</strong></div>
-      <div><span>FDV</span><strong>$4,812,000</strong></div>
-    </div>
-    <p class="noflags">No hard risk flags triggered.</p>
-    <details>
-      <summary>Score breakdown — every point traced to its source value</summary>
-      <table>
-        <thead><tr><th>Component</th><th>Points</th><th>Input (sourced)</th><th>Formula</th></tr></thead>
-        <tbody>
-        <tr>
-          <td>Liquidity depth</td>
-          <td class="pts">25 / 25</td>
-          <td>reserve_in_usd = $184,251</td>
-          <td class="formula">25 × clamp(log10(liquidity / $1,000) / 2, 0, 1)</td>
-        </tr>
-        <tr>
-          <td>Pool age</td>
-          <td class="pts">13.6 / 15</td>
-          <td>pool age = 21.8h (created 2026-12-09T08:15:00.000Z)</td>
-          <td class="formula">15 × clamp(ageHours / 24, 0, 1)</td>
-        </tr>
-        <tr>
-          <td>Volume / liquidity flow</td>
-          <td class="pts">20 / 20</td>
-          <td>volume_h24 / liquidity = 0.52 ($96,240 / $184,251)</td>
-          <td class="formula">bands: &lt;0.05→4, &lt;0.2→12, &lt;1→20, &lt;3→16, &lt;8→8, ≥8→3 (wash-trading suspicion); capped at 4 when 24h volume &lt; $1,000</td>
-        </tr>
-        <tr>
-          <td>Price volatility</td>
-          <td class="pts">15 / 15</td>
-          <td>price change 1h = 2.4%, 24h = 18.6% (worst scaled move 4.7%, 768 txns/24h)</td>
-          <td class="formula">worst = max(|1h|, |24h|/4); bands: ≤5%→15, ≤15%→12, ≤30%→8, ≤60%→4, else→1; capped at 5 when &lt;10 txns/24h</td>
-        </tr>
-        <tr>
-          <td>Holder concentration</td>
-          <td class="pts">15 / 15</td>
-          <td>top-10 holders own 18.4% across 2,841 holders</td>
-          <td class="formula">bands: ≤20%→15, ≤35%→11, ≤50%→7, ≤70%→3, else→0</td>
-        </tr>
-        <tr>
-          <td>Contract security flags</td>
-          <td class="pts">10 / 10</td>
-          <td>mint authority renounced (+4); freeze authority renounced (+3); not flagged as honeypot (+3)</td>
-          <td class="formula">mint renounced +4, freeze renounced +3, not honeypot +3</td>
-        </tr></tbody>
-      </table>
-      <p class="coverage">Model coverage 100% — unavailable inputs are excluded and the total renormalized, never estimated.</p>
-    </details>
-    <p class="memo-link">📄 <a href="memos/orbit-TokenO.md">Full due-diligence memo (Markdown)</a></p>
-  </article>
-
-  <article class="card">
-    <header>
-      <div class="rank">#3</div>
-      <div class="title">
-        <h3>HARVEST <span class="pair">HARVEST / SOL</span></h3>
-        <p class="sub">Orca · Solana · pool <code>PoolScoutF6666666666666666666666666666666</code></p>
-      </div>
-      <div class="score good">
-        <div class="score-num">90.3</div>
-        <div class="score-label">Lower risk</div>
-        <div class="bar"><span style="width:90.3%"></span></div>
-      </div>
-    </header>
-    <div class="metrics">
-      <div><span>Liquidity</span><strong>$96,500</strong></div>
-      <div><span>24h volume</span><strong>$21,300</strong></div>
-      <div><span>Price</span><strong>$0.0117</strong></div>
-      <div><span>1h / 24h</span><strong>+1.1% / -3.9%</strong></div>
-      <div><span>Age</span><strong>15.2h</strong></div>
-      <div><span>FDV</span><strong>$1,170,000</strong></div>
-    </div>
-    <p class="noflags">No hard risk flags triggered.</p>
-    <details>
-      <summary>Score breakdown — every point traced to its source value</summary>
-      <table>
-        <thead><tr><th>Component</th><th>Points</th><th>Input (sourced)</th><th>Formula</th></tr></thead>
-        <tbody>
-        <tr>
-          <td>Liquidity depth</td>
-          <td class="pts">24.8 / 25</td>
-          <td>reserve_in_usd = $96,500</td>
-          <td class="formula">25 × clamp(log10(liquidity / $1,000) / 2, 0, 1)</td>
-        </tr>
-        <tr>
-          <td>Pool age</td>
-          <td class="pts">9.5 / 15</td>
-          <td>pool age = 15.2h (created 2026-12-09T14:48:00.000Z)</td>
-          <td class="formula">15 × clamp(ageHours / 24, 0, 1)</td>
-        </tr>
-        <tr>
-          <td>Volume / liquidity flow</td>
-          <td class="pts">20 / 20</td>
-          <td>volume_h24 / liquidity = 0.22 ($21,300 / $96,500)</td>
-          <td class="formula">bands: &lt;0.05→4, &lt;0.2→12, &lt;1→20, &lt;3→16, &lt;8→8, ≥8→3 (wash-trading suspicion); capped at 4 when 24h volume &lt; $1,000</td>
-        </tr>
-        <tr>
-          <td>Price volatility</td>
-          <td class="pts">15 / 15</td>
-          <td>price change 1h = 1.1%, 24h = -3.9% (worst scaled move 1.1%, 406 txns/24h)</td>
-          <td class="formula">worst = max(|1h|, |24h|/4); bands: ≤5%→15, ≤15%→12, ≤30%→8, ≤60%→4, else→1; capped at 5 when &lt;10 txns/24h</td>
-        </tr>
-        <tr>
-          <td>Holder concentration</td>
-          <td class="pts">11 / 15</td>
-          <td>top-10 holders own 22.9% across 1,975 holders</td>
-          <td class="formula">bands: ≤20%→15, ≤35%→11, ≤50%→7, ≤70%→3, else→0</td>
-        </tr>
-        <tr>
-          <td>Contract security flags</td>
-          <td class="pts">10 / 10</td>
-          <td>mint authority renounced (+4); freeze authority renounced (+3); not flagged as honeypot (+3)</td>
-          <td class="formula">mint renounced +4, freeze renounced +3, not honeypot +3</td>
-        </tr></tbody>
-      </table>
-      <p class="coverage">Model coverage 100% — unavailable inputs are excluded and the total renormalized, never estimated.</p>
-    </details>
-    <p class="memo-link">📄 <a href="memos/harvest-TokenH.md">Full due-diligence memo (Markdown)</a></p>
-  </article>
-
-  <article class="card">
-    <header>
-      <div class="rank">#4</div>
-      <div class="title">
-        <h3>VECTOR <span class="pair">VECTOR / SOL</span></h3>
-        <p class="sub">Meteora · Solana · pool <code>PoolScoutH8888888888888888888888888888888</code></p>
-      </div>
-      <div class="score good">
-        <div class="score-num">85.8</div>
-        <div class="score-label">Lower risk</div>
-        <div class="bar"><span style="width:85.8%"></span></div>
-      </div>
-    </header>
-    <div class="metrics">
-      <div><span>Liquidity</span><strong>$154,800</strong></div>
-      <div><span>24h volume</span><strong>$40,200</strong></div>
-      <div><span>Price</span><strong>$0.00264</strong></div>
-      <div><span>1h / 24h</span><strong>-2.2% / +11.3%</strong></div>
-      <div><span>Age</span><strong>7.7h</strong></div>
-      <div><span>FDV</span><strong>$2,640,000</strong></div>
-    </div>
-    <p class="noflags">No hard risk flags triggered.</p>
-    <details>
-      <summary>Score breakdown — every point traced to its source value</summary>
-      <table>
-        <thead><tr><th>Component</th><th>Points</th><th>Input (sourced)</th><th>Formula</th></tr></thead>
-        <tbody>
-        <tr>
-          <td>Liquidity depth</td>
-          <td class="pts">25 / 25</td>
-          <td>reserve_in_usd = $154,800</td>
-          <td class="formula">25 × clamp(log10(liquidity / $1,000) / 2, 0, 1)</td>
-        </tr>
-        <tr>
-          <td>Pool age</td>
-          <td class="pts">4.8 / 15</td>
-          <td>pool age = 7.7h (created 2026-12-09T22:20:00.000Z)</td>
-          <td class="formula">15 × clamp(ageHours / 24, 0, 1)</td>
-        </tr>
-        <tr>
-          <td>Volume / liquidity flow</td>
-          <td class="pts">20 / 20</td>
-          <td>volume_h24 / liquidity = 0.26 ($40,200 / $154,800)</td>
-          <td class="formula">bands: &lt;0.05→4, &lt;0.2→12, &lt;1→20, &lt;3→16, &lt;8→8, ≥8→3 (wash-trading suspicion); capped at 4 when 24h volume &lt; $1,000</td>
-        </tr>
-        <tr>
-          <td>Price volatility</td>
-          <td class="pts">15 / 15</td>
-          <td>price change 1h = -2.2%, 24h = 11.3% (worst scaled move 2.8%, 619 txns/24h)</td>
-          <td class="formula">worst = max(|1h|, |24h|/4); bands: ≤5%→15, ≤15%→12, ≤30%→8, ≤60%→4, else→1; capped at 5 when &lt;10 txns/24h</td>
-        </tr>
-        <tr>
-          <td>Holder concentration</td>
-          <td class="pts">11 / 15</td>
-          <td>top-10 holders own 27.8% across 1,640 holders</td>
-          <td class="formula">bands: ≤20%→15, ≤35%→11, ≤50%→7, ≤70%→3, else→0</td>
-        </tr>
-        <tr>
-          <td>Contract security flags</td>
-          <td class="pts">10 / 10</td>
-          <td>mint authority renounced (+4); freeze authority renounced (+3); not flagged as honeypot (+3)</td>
-          <td class="formula">mint renounced +4, freeze renounced +3, not honeypot +3</td>
-        </tr></tbody>
-      </table>
-      <p class="coverage">Model coverage 100% — unavailable inputs are excluded and the total renormalized, never estimated.</p>
-    </details>
-    <p class="memo-link">📄 <a href="memos/vector-TokenV.md">Full due-diligence memo (Markdown)</a></p>
-  </article>
-
-  <article class="card">
-    <header>
-      <div class="rank">#5</div>
-      <div class="title">
-        <h3>KELP <span class="pair">KELP / SOL</span></h3>
-        <p class="sub">Orca · Solana · pool <code>PoolScoutB2222222222222222222222222222222</code></p>
-      </div>
-      <div class="score mid">
-        <div class="score-num">68</div>
-        <div class="score-label">Moderate risk</div>
-        <div class="bar"><span style="width:68%"></span></div>
-      </div>
-    </header>
-    <div class="metrics">
-      <div><span>Liquidity</span><strong>$38,920</strong></div>
-      <div><span>24h volume</span><strong>$18,451</strong></div>
-      <div><span>Price</span><strong>$0.000921</strong></div>
-      <div><span>1h / 24h</span><strong>-6.8% / -22.4%</strong></div>
-      <div><span>Age</span><strong>3.3h</strong></div>
-      <div><span>FDV</span><strong>$921,000</strong></div>
-    </div>
-    <ul class="flags"><li>⚠️ Freeze authority still active — wallets can be frozen</li></ul>
-    <details>
-      <summary>Score breakdown — every point traced to its source value</summary>
-      <table>
-        <thead><tr><th>Component</th><th>Points</th><th>Input (sourced)</th><th>Formula</th></tr></thead>
-        <tbody>
-        <tr>
-          <td>Liquidity depth</td>
-          <td class="pts">19.9 / 25</td>
-          <td>reserve_in_usd = $38,920</td>
-          <td class="formula">25 × clamp(log10(liquidity / $1,000) / 2, 0, 1)</td>
-        </tr>
-        <tr>
-          <td>Pool age</td>
-          <td class="pts">2.1 / 15</td>
-          <td>pool age = 3.3h (created 2026-12-10T02:40:00.000Z)</td>
-          <td class="formula">15 × clamp(ageHours / 24, 0, 1)</td>
-        </tr>
-        <tr>
-          <td>Volume / liquidity flow</td>
-          <td class="pts">20 / 20</td>
-          <td>volume_h24 / liquidity = 0.47 ($18,451 / $38,920)</td>
-          <td class="formula">bands: &lt;0.05→4, &lt;0.2→12, &lt;1→20, &lt;3→16, &lt;8→8, ≥8→3 (wash-trading suspicion); capped at 4 when 24h volume &lt; $1,000</td>
-        </tr>
-        <tr>
-          <td>Price volatility</td>
-          <td class="pts">12 / 15</td>
-          <td>price change 1h = -6.8%, 24h = -22.4% (worst scaled move 6.8%, 389 txns/24h)</td>
-          <td class="formula">worst = max(|1h|, |24h|/4); bands: ≤5%→15, ≤15%→12, ≤30%→8, ≤60%→4, else→1; capped at 5 when &lt;10 txns/24h</td>
-        </tr>
-        <tr>
-          <td>Holder concentration</td>
-          <td class="pts">7 / 15</td>
-          <td>top-10 holders own 41.7% across 412 holders</td>
-          <td class="formula">bands: ≤20%→15, ≤35%→11, ≤50%→7, ≤70%→3, else→0</td>
-        </tr>
-        <tr>
-          <td>Contract security flags</td>
-          <td class="pts">7 / 10</td>
-          <td>mint authority renounced (+4); freeze authority ACTIVE (+0); not flagged as honeypot (+3)</td>
-          <td class="formula">mint renounced +4, freeze renounced +3, not honeypot +3</td>
-        </tr></tbody>
-      </table>
-      <p class="coverage">Model coverage 100% — unavailable inputs are excluded and the total renormalized, never estimated.</p>
-    </details>
-    <p class="memo-link">📄 <a href="memos/kelp-TokenK.md">Full due-diligence memo (Markdown)</a></p>
-  </article>
-
-  <article class="card">
-    <header>
-      <div class="rank">#6</div>
-      <div class="title">
-        <h3>TURBOFROG <span class="pair">TURBOFROG / SOL</span></h3>
-        <p class="sub">Raydium · Solana · pool <code>PoolScoutE5555555555555555555555555555555</code></p>
+        <h3>SHRINCS <span class="pair">SHRINCS / SOL</span></h3>
+        <p class="sub">PumpSwap · Solana · pool <code>6tuHZuoCWSzcKi6AKKvjfMN6KPni9r64iqKonnJHtwpF</code></p>
       </div>
       <div class="score warn">
-        <div class="score-num">36.4</div>
+        <div class="score-num">47.7</div>
         <div class="score-label">Elevated risk</div>
-        <div class="bar"><span style="width:36.4%"></span></div>
+        <div class="bar"><span style="width:47.7%"></span></div>
       </div>
     </header>
     <div class="metrics">
-      <div><span>Liquidity</span><strong>$8,741</strong></div>
-      <div><span>24h volume</span><strong>$61,200</strong></div>
-      <div><span>Price</span><strong>$0.000342</strong></div>
-      <div><span>1h / 24h</span><strong>-31.5% / +96.0%</strong></div>
-      <div><span>Age</span><strong>5.8h</strong></div>
-      <div><span>FDV</span><strong>$342,000</strong></div>
+      <div><span>Liquidity</span><strong>$8,770</strong></div>
+      <div><span>24h volume</span><strong>$3,086</strong></div>
+      <div><span>Price</span><strong>$0.000006</strong></div>
+      <div><span>1h / 24h</span><strong>+46.2% / +46.2%</strong></div>
+      <div><span>Age</span><strong>0.0h</strong></div>
+      <div><span>FDV</span><strong>$5,834</strong></div>
     </div>
-    <ul class="flags"><li>⚠️ Top-10 holders control 57.3% of supply</li><li>⚠️ Mint authority still active — supply can be inflated</li></ul>
+    <ul class="flags"><li>⚠️ Pool younger than 1 hour (0.05h)</li></ul>
     <details>
       <summary>Score breakdown — every point traced to its source value</summary>
       <table>
@@ -431,67 +155,343 @@
         <tr>
           <td>Liquidity depth</td>
           <td class="pts">11.8 / 25</td>
-          <td>reserve_in_usd = $8,741</td>
+          <td>reserve_in_usd = $8,770</td>
           <td class="formula">25 × clamp(log10(liquidity / $1,000) / 2, 0, 1)</td>
         </tr>
         <tr>
           <td>Pool age</td>
-          <td class="pts">3.6 / 15</td>
-          <td>pool age = 5.8h (created 2026-12-10T00:12:00.000Z)</td>
+          <td class="pts">0 / 15</td>
+          <td>pool age = 0.0h (created 2026-12-10T07:25:04Z)</td>
           <td class="formula">15 × clamp(ageHours / 24, 0, 1)</td>
         </tr>
         <tr>
           <td>Volume / liquidity flow</td>
-          <td class="pts">8 / 20</td>
-          <td>volume_h24 / liquidity = 7.00 ($61,200 / $8,741)</td>
+          <td class="pts">20 / 20</td>
+          <td>volume_h24 / liquidity = 0.35 ($3,086 / $8,770)</td>
           <td class="formula">bands: &lt;0.05→4, &lt;0.2→12, &lt;1→20, &lt;3→16, &lt;8→8, ≥8→3 (wash-trading suspicion); capped at 4 when 24h volume &lt; $1,000</td>
         </tr>
         <tr>
           <td>Price volatility</td>
           <td class="pts">4 / 15</td>
-          <td>price change 1h = -31.5%, 24h = 96% (worst scaled move 31.5%, 1495 txns/24h)</td>
+          <td>price change 1h = 46.243%, 24h = 46.243% (worst scaled move 46.2%, 147 txns/24h)</td>
           <td class="formula">worst = max(|1h|, |24h|/4); bands: ≤5%→15, ≤15%→12, ≤30%→8, ≤60%→4, else→1; capped at 5 when &lt;10 txns/24h</td>
         </tr>
         <tr>
           <td>Holder concentration</td>
-          <td class="pts">3 / 15</td>
-          <td>top-10 holders own 57.3% across 233 holders</td>
-          <td class="formula">bands: ≤20%→15, ≤35%→11, ≤50%→7, ≤70%→3, else→0</td>
+          <td class="pts">excluded</td>
+          <td>input unavailable from API</td>
+          <td class="formula">component excluded; total renormalized</td>
         </tr>
         <tr>
           <td>Contract security flags</td>
-          <td class="pts">6 / 10</td>
-          <td>mint authority ACTIVE (+0); freeze authority renounced (+3); not flagged as honeypot (+3)</td>
-          <td class="formula">mint renounced +4, freeze renounced +3, not honeypot +3</td>
+          <td class="pts">excluded</td>
+          <td>input unavailable from API</td>
+          <td class="formula">component excluded; total renormalized</td>
         </tr></tbody>
       </table>
-      <p class="coverage">Model coverage 100% — unavailable inputs are excluded and the total renormalized, never estimated.</p>
+      <p class="coverage">Model coverage 75% — unavailable inputs are excluded and the total renormalized, never estimated.</p>
     </details>
-    <p class="memo-link">📄 <a href="memos/turbofrog-TokenT.md">Full due-diligence memo (Markdown)</a></p>
+    <p class="memo-link">📄 <a href="memos/shrincs-4dRWmA.md">Full due-diligence memo (Markdown)</a></p>
+  </article>
+
+  <article class="card">
+    <header>
+      <div class="rank">#3</div>
+      <div class="title">
+        <h3>EA <span class="pair">EA / SOL</span></h3>
+        <p class="sub">Pump.fun · Solana · pool <code>5B6qCQhLbniFBU9fm6hPKbaifz6ugUSzBMaxpJz4K5WQ</code></p>
+      </div>
+      <div class="score warn">
+        <div class="score-num">36.9</div>
+        <div class="score-label">Elevated risk</div>
+        <div class="bar"><span style="width:36.9%"></span></div>
+      </div>
+    </header>
+    <div class="metrics">
+      <div><span>Liquidity</span><strong>$1,966</strong></div>
+      <div><span>24h volume</span><strong>$2,889</strong></div>
+      <div><span>Price</span><strong>$0.000002</strong></div>
+      <div><span>1h / 24h</span><strong>-15.5% / -15.5%</strong></div>
+      <div><span>Age</span><strong>0.0h</strong></div>
+      <div><span>FDV</span><strong>$2,457</strong></div>
+    </div>
+    <ul class="flags"><li>⚠️ Liquidity under $5,000 ($1,966) — exit may be impossible</li><li>⚠️ Pool younger than 1 hour (0.03h)</li></ul>
+    <details>
+      <summary>Score breakdown — every point traced to its source value</summary>
+      <table>
+        <thead><tr><th>Component</th><th>Points</th><th>Input (sourced)</th><th>Formula</th></tr></thead>
+        <tbody>
+        <tr>
+          <td>Liquidity depth</td>
+          <td class="pts">3.7 / 25</td>
+          <td>reserve_in_usd = $1,966</td>
+          <td class="formula">25 × clamp(log10(liquidity / $1,000) / 2, 0, 1)</td>
+        </tr>
+        <tr>
+          <td>Pool age</td>
+          <td class="pts">0 / 15</td>
+          <td>pool age = 0.0h (created 2026-12-10T07:26:14Z)</td>
+          <td class="formula">15 × clamp(ageHours / 24, 0, 1)</td>
+        </tr>
+        <tr>
+          <td>Volume / liquidity flow</td>
+          <td class="pts">16 / 20</td>
+          <td>volume_h24 / liquidity = 1.47 ($2,889 / $1,966)</td>
+          <td class="formula">bands: &lt;0.05→4, &lt;0.2→12, &lt;1→20, &lt;3→16, &lt;8→8, ≥8→3 (wash-trading suspicion); capped at 4 when 24h volume &lt; $1,000</td>
+        </tr>
+        <tr>
+          <td>Price volatility</td>
+          <td class="pts">8 / 15</td>
+          <td>price change 1h = -15.488%, 24h = -15.488% (worst scaled move 15.5%, 65 txns/24h)</td>
+          <td class="formula">worst = max(|1h|, |24h|/4); bands: ≤5%→15, ≤15%→12, ≤30%→8, ≤60%→4, else→1; capped at 5 when &lt;10 txns/24h</td>
+        </tr>
+        <tr>
+          <td>Holder concentration</td>
+          <td class="pts">excluded</td>
+          <td>input unavailable from API</td>
+          <td class="formula">component excluded; total renormalized</td>
+        </tr>
+        <tr>
+          <td>Contract security flags</td>
+          <td class="pts">excluded</td>
+          <td>input unavailable from API</td>
+          <td class="formula">component excluded; total renormalized</td>
+        </tr></tbody>
+      </table>
+      <p class="coverage">Model coverage 75% — unavailable inputs are excluded and the total renormalized, never estimated.</p>
+    </details>
+    <p class="memo-link">📄 <a href="memos/ea-GXEaQ1.md">Full due-diligence memo (Markdown)</a></p>
+  </article>
+
+  <article class="card">
+    <header>
+      <div class="rank">#4</div>
+      <div class="title">
+        <h3>op cat <span class="pair">op cat / SOL</span></h3>
+        <p class="sub">Pump.fun · Solana · pool <code>CRCmszW1i29WhH2fTy3RxNawfk9ymww3y64feq6LPxpD</code></p>
+      </div>
+      <div class="score bad">
+        <div class="score-num">32.4</div>
+        <div class="score-label">High risk</div>
+        <div class="bar"><span style="width:32.4%"></span></div>
+      </div>
+    </header>
+    <div class="metrics">
+      <div><span>Liquidity</span><strong>$8,056</strong></div>
+      <div><span>24h volume</span><strong>$1,421</strong></div>
+      <div><span>Price</span><strong>$0.000011</strong></div>
+      <div><span>1h / 24h</span><strong>+555.7% / +555.7%</strong></div>
+      <div><span>Age</span><strong>0.0h</strong></div>
+      <div><span>FDV</span><strong>$22,472</strong></div>
+    </div>
+    <ul class="flags"><li>⚠️ Pool younger than 1 hour (0.04h)</li></ul>
+    <details>
+      <summary>Score breakdown — every point traced to its source value</summary>
+      <table>
+        <thead><tr><th>Component</th><th>Points</th><th>Input (sourced)</th><th>Formula</th></tr></thead>
+        <tbody>
+        <tr>
+          <td>Liquidity depth</td>
+          <td class="pts">11.3 / 25</td>
+          <td>reserve_in_usd = $8,056</td>
+          <td class="formula">25 × clamp(log10(liquidity / $1,000) / 2, 0, 1)</td>
+        </tr>
+        <tr>
+          <td>Pool age</td>
+          <td class="pts">0 / 15</td>
+          <td>pool age = 0.0h (created 2026-12-10T07:25:51Z)</td>
+          <td class="formula">15 × clamp(ageHours / 24, 0, 1)</td>
+        </tr>
+        <tr>
+          <td>Volume / liquidity flow</td>
+          <td class="pts">12 / 20</td>
+          <td>volume_h24 / liquidity = 0.18 ($1,421 / $8,056)</td>
+          <td class="formula">bands: &lt;0.05→4, &lt;0.2→12, &lt;1→20, &lt;3→16, &lt;8→8, ≥8→3 (wash-trading suspicion); capped at 4 when 24h volume &lt; $1,000</td>
+        </tr>
+        <tr>
+          <td>Price volatility</td>
+          <td class="pts">1 / 15</td>
+          <td>price change 1h = 555.697%, 24h = 555.697% (worst scaled move 555.7%, 62 txns/24h)</td>
+          <td class="formula">worst = max(|1h|, |24h|/4); bands: ≤5%→15, ≤15%→12, ≤30%→8, ≤60%→4, else→1; capped at 5 when &lt;10 txns/24h</td>
+        </tr>
+        <tr>
+          <td>Holder concentration</td>
+          <td class="pts">excluded</td>
+          <td>input unavailable from API</td>
+          <td class="formula">component excluded; total renormalized</td>
+        </tr>
+        <tr>
+          <td>Contract security flags</td>
+          <td class="pts">excluded</td>
+          <td>input unavailable from API</td>
+          <td class="formula">component excluded; total renormalized</td>
+        </tr></tbody>
+      </table>
+      <p class="coverage">Model coverage 75% — unavailable inputs are excluded and the total renormalized, never estimated.</p>
+    </details>
+    <p class="memo-link">📄 <a href="memos/op-cat-41HxfK.md">Full due-diligence memo (Markdown)</a></p>
+  </article>
+
+  <article class="card">
+    <header>
+      <div class="rank">#5</div>
+      <div class="title">
+        <h3>厨师小猫 <span class="pair">厨师小猫 / SOL</span></h3>
+        <p class="sub">Meteora DAMM V2 · Solana · pool <code>HpsyKKeSyLjFvY39jTrwptdPHrCJvLRRy7YnxyiSiA4Q</code></p>
+      </div>
+      <div class="score bad">
+        <div class="score-num">30</div>
+        <div class="score-label">High risk</div>
+        <div class="bar"><span style="width:30%"></span></div>
+      </div>
+    </header>
+    <div class="metrics">
+      <div><span>Liquidity</span><strong>$3,286</strong></div>
+      <div><span>24h volume</span><strong>$234</strong></div>
+      <div><span>Price</span><strong>$0.000023</strong></div>
+      <div><span>1h / 24h</span><strong>-12.0% / -12.0%</strong></div>
+      <div><span>Age</span><strong>0.0h</strong></div>
+      <div><span>FDV</span><strong>$21,809</strong></div>
+    </div>
+    <ul class="flags"><li>⚠️ Liquidity under $5,000 ($3,286) — exit may be impossible</li><li>⚠️ Pool younger than 1 hour (0.04h)</li></ul>
+    <details>
+      <summary>Score breakdown — every point traced to its source value</summary>
+      <table>
+        <thead><tr><th>Component</th><th>Points</th><th>Input (sourced)</th><th>Formula</th></tr></thead>
+        <tbody>
+        <tr>
+          <td>Liquidity depth</td>
+          <td class="pts">6.5 / 25</td>
+          <td>reserve_in_usd = $3,286</td>
+          <td class="formula">25 × clamp(log10(liquidity / $1,000) / 2, 0, 1)</td>
+        </tr>
+        <tr>
+          <td>Pool age</td>
+          <td class="pts">0 / 15</td>
+          <td>pool age = 0.0h (created 2026-12-10T07:25:42Z)</td>
+          <td class="formula">15 × clamp(ageHours / 24, 0, 1)</td>
+        </tr>
+        <tr>
+          <td>Volume / liquidity flow</td>
+          <td class="pts">4 / 20</td>
+          <td>volume_h24 / liquidity = 0.07 ($234 / $3,286)</td>
+          <td class="formula">bands: &lt;0.05→4, &lt;0.2→12, &lt;1→20, &lt;3→16, &lt;8→8, ≥8→3 (wash-trading suspicion); capped at 4 when 24h volume &lt; $1,000</td>
+        </tr>
+        <tr>
+          <td>Price volatility</td>
+          <td class="pts">12 / 15</td>
+          <td>price change 1h = -11.955%, 24h = -11.955% (worst scaled move 12.0%, 123 txns/24h)</td>
+          <td class="formula">worst = max(|1h|, |24h|/4); bands: ≤5%→15, ≤15%→12, ≤30%→8, ≤60%→4, else→1; capped at 5 when &lt;10 txns/24h</td>
+        </tr>
+        <tr>
+          <td>Holder concentration</td>
+          <td class="pts">excluded</td>
+          <td>input unavailable from API</td>
+          <td class="formula">component excluded; total renormalized</td>
+        </tr>
+        <tr>
+          <td>Contract security flags</td>
+          <td class="pts">excluded</td>
+          <td>input unavailable from API</td>
+          <td class="formula">component excluded; total renormalized</td>
+        </tr></tbody>
+      </table>
+      <p class="coverage">Model coverage 75% — unavailable inputs are excluded and the total renormalized, never estimated.</p>
+    </details>
+    <p class="memo-link">📄 <a href="memos/--HSeXKj.md">Full due-diligence memo (Markdown)</a></p>
+  </article>
+
+  <article class="card">
+    <header>
+      <div class="rank">#6</div>
+      <div class="title">
+        <h3>TWO <span class="pair">TWO / SOL</span></h3>
+        <p class="sub">PumpSwap · Solana · pool <code>9iWUfbZiHcyZ7Q2Xgn6BU4TgtKtiMPZndYywaDpVzeY7</code></p>
+      </div>
+      <div class="score bad">
+        <div class="score-num">29.9</div>
+        <div class="score-label">High risk</div>
+        <div class="bar"><span style="width:29.9%"></span></div>
+      </div>
+    </header>
+    <div class="metrics">
+      <div><span>Liquidity</span><strong>$6,833</strong></div>
+      <div><span>24h volume</span><strong>$413</strong></div>
+      <div><span>Price</span><strong>$0.000004</strong></div>
+      <div><span>1h / 24h</span><strong>+17.4% / +17.4%</strong></div>
+      <div><span>Age</span><strong>0.0h</strong></div>
+      <div><span>FDV</span><strong>$4,081</strong></div>
+    </div>
+    <ul class="flags"><li>⚠️ Pool younger than 1 hour (0.04h)</li></ul>
+    <details>
+      <summary>Score breakdown — every point traced to its source value</summary>
+      <table>
+        <thead><tr><th>Component</th><th>Points</th><th>Input (sourced)</th><th>Formula</th></tr></thead>
+        <tbody>
+        <tr>
+          <td>Liquidity depth</td>
+          <td class="pts">10.4 / 25</td>
+          <td>reserve_in_usd = $6,833</td>
+          <td class="formula">25 × clamp(log10(liquidity / $1,000) / 2, 0, 1)</td>
+        </tr>
+        <tr>
+          <td>Pool age</td>
+          <td class="pts">0 / 15</td>
+          <td>pool age = 0.0h (created 2026-12-10T07:25:31Z)</td>
+          <td class="formula">15 × clamp(ageHours / 24, 0, 1)</td>
+        </tr>
+        <tr>
+          <td>Volume / liquidity flow</td>
+          <td class="pts">4 / 20</td>
+          <td>volume_h24 / liquidity = 0.06 ($413 / $6,833)</td>
+          <td class="formula">bands: &lt;0.05→4, &lt;0.2→12, &lt;1→20, &lt;3→16, &lt;8→8, ≥8→3 (wash-trading suspicion); capped at 4 when 24h volume &lt; $1,000</td>
+        </tr>
+        <tr>
+          <td>Price volatility</td>
+          <td class="pts">8 / 15</td>
+          <td>price change 1h = 17.38%, 24h = 17.38% (worst scaled move 17.4%, 29 txns/24h)</td>
+          <td class="formula">worst = max(|1h|, |24h|/4); bands: ≤5%→15, ≤15%→12, ≤30%→8, ≤60%→4, else→1; capped at 5 when &lt;10 txns/24h</td>
+        </tr>
+        <tr>
+          <td>Holder concentration</td>
+          <td class="pts">excluded</td>
+          <td>input unavailable from API</td>
+          <td class="formula">component excluded; total renormalized</td>
+        </tr>
+        <tr>
+          <td>Contract security flags</td>
+          <td class="pts">excluded</td>
+          <td>input unavailable from API</td>
+          <td class="formula">component excluded; total renormalized</td>
+        </tr></tbody>
+      </table>
+      <p class="coverage">Model coverage 75% — unavailable inputs are excluded and the total renormalized, never estimated.</p>
+    </details>
+    <p class="memo-link">📄 <a href="memos/two-F1yniu.md">Full due-diligence memo (Markdown)</a></p>
   </article>
 
   <article class="card">
     <header>
       <div class="rank">#7</div>
       <div class="title">
-        <h3>MOONCAT <span class="pair">MOONCAT / SOL</span></h3>
-        <p class="sub">Pump.fun · Solana · pool <code>PoolScoutC3333333333333333333333333333333</code></p>
+        <h3>WEIRDCAT <span class="pair">WEIRDCAT / SOL</span></h3>
+        <p class="sub">Pump.fun · Solana · pool <code>B9hbaS6DzyV51rtqaDqPi7LDRhYk3dYcDcyqK9qBZyoa</code></p>
       </div>
       <div class="score bad">
-        <div class="score-num">14.4</div>
+        <div class="score-num">18.3</div>
         <div class="score-label">High risk</div>
-        <div class="bar"><span style="width:14.4%"></span></div>
+        <div class="bar"><span style="width:18.3%"></span></div>
       </div>
     </header>
     <div class="metrics">
-      <div><span>Liquidity</span><strong>$2,140</strong></div>
-      <div><span>24h volume</span><strong>$39,880</strong></div>
-      <div><span>Price</span><strong>$0.000118</strong></div>
-      <div><span>1h / 24h</span><strong>+142.0% / +486.0%</strong></div>
-      <div><span>Age</span><strong>0.5h</strong></div>
-      <div><span>FDV</span><strong>$118,000</strong></div>
+      <div><span>Liquidity</span><strong>$2,874</strong></div>
+      <div><span>24h volume</span><strong>$72</strong></div>
+      <div><span>Price</span><strong>$0.000002</strong></div>
+      <div><span>1h / 24h</span><strong>+43.5% / +43.5%</strong></div>
+      <div><span>Age</span><strong>0.0h</strong></div>
+      <div><span>FDV</span><strong>$4,897</strong></div>
     </div>
-    <ul class="flags"><li>⚠️ Liquidity under $5,000 ($2,140) — exit may be impossible</li><li>⚠️ Pool younger than 1 hour (0.47h)</li><li>⚠️ Volume/liquidity ratio 18.6× — possible wash trading</li><li>⚠️ Top-10 holders control 68.9% of supply</li><li>⚠️ Mint authority still active — supply can be inflated</li><li>⚠️ Freeze authority still active — wallets can be frozen</li></ul>
+    <ul class="flags"><li>⚠️ Liquidity under $5,000 ($2,874) — exit may be impossible</li><li>⚠️ Pool younger than 1 hour (0.03h)</li></ul>
     <details>
       <summary>Score breakdown — every point traced to its source value</summary>
       <table>
@@ -499,68 +499,68 @@
         <tbody>
         <tr>
           <td>Liquidity depth</td>
-          <td class="pts">4.1 / 25</td>
-          <td>reserve_in_usd = $2,140</td>
+          <td class="pts">5.7 / 25</td>
+          <td>reserve_in_usd = $2,874</td>
           <td class="formula">25 × clamp(log10(liquidity / $1,000) / 2, 0, 1)</td>
         </tr>
         <tr>
           <td>Pool age</td>
-          <td class="pts">0.3 / 15</td>
-          <td>pool age = 0.5h (created 2026-12-10T05:32:00.000Z)</td>
+          <td class="pts">0 / 15</td>
+          <td>pool age = 0.0h (created 2026-12-10T07:26:05Z)</td>
           <td class="formula">15 × clamp(ageHours / 24, 0, 1)</td>
         </tr>
         <tr>
           <td>Volume / liquidity flow</td>
-          <td class="pts">3 / 20</td>
-          <td>volume_h24 / liquidity = 18.63 ($39,880 / $2,140)</td>
+          <td class="pts">4 / 20</td>
+          <td>volume_h24 / liquidity = 0.02 ($72 / $2,874)</td>
           <td class="formula">bands: &lt;0.05→4, &lt;0.2→12, &lt;1→20, &lt;3→16, &lt;8→8, ≥8→3 (wash-trading suspicion); capped at 4 when 24h volume &lt; $1,000</td>
         </tr>
         <tr>
           <td>Price volatility</td>
-          <td class="pts">1 / 15</td>
-          <td>price change 1h = 142%, 24h = 486% (worst scaled move 142.0%, 1775 txns/24h)</td>
+          <td class="pts">4 / 15</td>
+          <td>price change 1h = 43.508%, 24h = 43.508% (worst scaled move 43.5%, 18 txns/24h)</td>
           <td class="formula">worst = max(|1h|, |24h|/4); bands: ≤5%→15, ≤15%→12, ≤30%→8, ≤60%→4, else→1; capped at 5 when &lt;10 txns/24h</td>
         </tr>
         <tr>
           <td>Holder concentration</td>
-          <td class="pts">3 / 15</td>
-          <td>top-10 holders own 68.9% across 96 holders</td>
-          <td class="formula">bands: ≤20%→15, ≤35%→11, ≤50%→7, ≤70%→3, else→0</td>
+          <td class="pts">excluded</td>
+          <td>input unavailable from API</td>
+          <td class="formula">component excluded; total renormalized</td>
         </tr>
         <tr>
           <td>Contract security flags</td>
-          <td class="pts">3 / 10</td>
-          <td>mint authority ACTIVE (+0); freeze authority ACTIVE (+0); not flagged as honeypot (+3)</td>
-          <td class="formula">mint renounced +4, freeze renounced +3, not honeypot +3</td>
+          <td class="pts">excluded</td>
+          <td>input unavailable from API</td>
+          <td class="formula">component excluded; total renormalized</td>
         </tr></tbody>
       </table>
-      <p class="coverage">Model coverage 100% — unavailable inputs are excluded and the total renormalized, never estimated.</p>
+      <p class="coverage">Model coverage 75% — unavailable inputs are excluded and the total renormalized, never estimated.</p>
     </details>
-    <p class="memo-link">📄 <a href="memos/mooncat-TokenM.md">Full due-diligence memo (Markdown)</a></p>
+    <p class="memo-link">📄 <a href="memos/weirdcat-AmwLLe.md">Full due-diligence memo (Markdown)</a></p>
   </article>
 
   <article class="card">
     <header>
       <div class="rank">#8</div>
       <div class="title">
-        <h3>GHOSTPUP <span class="pair">GHOSTPUP / SOL</span></h3>
-        <p class="sub">Pump.fun · Solana · pool <code>PoolScoutG7777777777777777777777777777777</code></p>
+        <h3>TRUTH <span class="pair">TRUTH / SOL</span></h3>
+        <p class="sub">Pump.fun · Solana · pool <code>CYE1DLXreTH7ykPenUESwwbt8ia8aXXCpKULa4iLvBx5</code></p>
       </div>
       <div class="score bad">
-        <div class="score-num">9</div>
+        <div class="score-num">16.9</div>
         <div class="score-label">High risk</div>
-        <div class="bar"><span style="width:9%"></span></div>
+        <div class="bar"><span style="width:16.9%"></span></div>
       </div>
     </header>
     <div class="metrics">
-      <div><span>Liquidity</span><strong>$310</strong></div>
-      <div><span>24h volume</span><strong>$125</strong></div>
-      <div><span>Price</span><strong>$0.000009</strong></div>
-      <div><span>1h / 24h</span><strong>0.0% / 0.0%</strong></div>
-      <div><span>Age</span><strong>0.1h</strong></div>
-      <div><span>FDV</span><strong>$9,100</strong></div>
+      <div><span>Liquidity</span><strong>$4,129</strong></div>
+      <div><span>24h volume</span><strong>$142</strong></div>
+      <div><span>Price</span><strong>$0.000005</strong></div>
+      <div><span>1h / 24h</span><strong>+209.9% / +209.9%</strong></div>
+      <div><span>Age</span><strong>0.0h</strong></div>
+      <div><span>FDV</span><strong>$10,576</strong></div>
     </div>
-    <ul class="flags"><li>⚠️ Liquidity under $5,000 ($310) — exit may be impossible</li><li>⚠️ Pool younger than 1 hour (0.05h)</li><li>⚠️ Top-10 holders control 97.5% of supply</li><li>⚠️ Mint authority still active — supply can be inflated</li><li>⚠️ Freeze authority still active — wallets can be frozen</li><li>⚠️ Flagged as honeypot — sells may be blocked</li><li>⚠️ Fewer than 10 transactions in 24h — no real market yet</li></ul>
+    <ul class="flags"><li>⚠️ Liquidity under $5,000 ($4,129) — exit may be impossible</li><li>⚠️ Pool younger than 1 hour (0.03h)</li></ul>
     <details>
       <summary>Score breakdown — every point traced to its source value</summary>
       <table>
@@ -568,44 +568,182 @@
         <tbody>
         <tr>
           <td>Liquidity depth</td>
-          <td class="pts">0 / 25</td>
-          <td>reserve_in_usd = $310</td>
+          <td class="pts">7.7 / 25</td>
+          <td>reserve_in_usd = $4,129</td>
           <td class="formula">25 × clamp(log10(liquidity / $1,000) / 2, 0, 1)</td>
         </tr>
         <tr>
           <td>Pool age</td>
           <td class="pts">0 / 15</td>
-          <td>pool age = 0.1h (created 2026-12-10T05:57:00.000Z)</td>
+          <td>pool age = 0.0h (created 2026-12-10T07:26:04Z)</td>
           <td class="formula">15 × clamp(ageHours / 24, 0, 1)</td>
         </tr>
         <tr>
           <td>Volume / liquidity flow</td>
           <td class="pts">4 / 20</td>
-          <td>volume_h24 / liquidity = 0.40 ($125 / $310)</td>
+          <td>volume_h24 / liquidity = 0.03 ($142 / $4,129)</td>
           <td class="formula">bands: &lt;0.05→4, &lt;0.2→12, &lt;1→20, &lt;3→16, &lt;8→8, ≥8→3 (wash-trading suspicion); capped at 4 when 24h volume &lt; $1,000</td>
         </tr>
         <tr>
           <td>Price volatility</td>
-          <td class="pts">5 / 15</td>
-          <td>price change 1h = 0%, 24h = 0% (worst scaled move 0.0%, 4 txns/24h)</td>
+          <td class="pts">1 / 15</td>
+          <td>price change 1h = 209.892%, 24h = 209.892% (worst scaled move 209.9%, 42 txns/24h)</td>
           <td class="formula">worst = max(|1h|, |24h|/4); bands: ≤5%→15, ≤15%→12, ≤30%→8, ≤60%→4, else→1; capped at 5 when &lt;10 txns/24h</td>
         </tr>
         <tr>
           <td>Holder concentration</td>
-          <td class="pts">0 / 15</td>
-          <td>top-10 holders own 97.5% across 4 holders</td>
-          <td class="formula">bands: ≤20%→15, ≤35%→11, ≤50%→7, ≤70%→3, else→0</td>
+          <td class="pts">excluded</td>
+          <td>input unavailable from API</td>
+          <td class="formula">component excluded; total renormalized</td>
         </tr>
         <tr>
           <td>Contract security flags</td>
-          <td class="pts">0 / 10</td>
-          <td>mint authority ACTIVE (+0); freeze authority ACTIVE (+0); HONEYPOT flagged (+0)</td>
-          <td class="formula">mint renounced +4, freeze renounced +3, not honeypot +3</td>
+          <td class="pts">excluded</td>
+          <td>input unavailable from API</td>
+          <td class="formula">component excluded; total renormalized</td>
         </tr></tbody>
       </table>
-      <p class="coverage">Model coverage 100% — unavailable inputs are excluded and the total renormalized, never estimated.</p>
+      <p class="coverage">Model coverage 75% — unavailable inputs are excluded and the total renormalized, never estimated.</p>
     </details>
-    <p class="memo-link">📄 <a href="memos/ghostpup-TokenG.md">Full due-diligence memo (Markdown)</a></p>
+    <p class="memo-link">📄 <a href="memos/truth-BUkf21.md">Full due-diligence memo (Markdown)</a></p>
+  </article>
+
+  <article class="card">
+    <header>
+      <div class="rank">#9</div>
+      <div class="title">
+        <h3>SXSN <span class="pair">SXSN / SOL</span></h3>
+        <p class="sub">Pump.fun · Solana · pool <code>GvT5TUTsQikjThtDvWWKMAesxbxbmmwKibYvdzaevYcX</code></p>
+      </div>
+      <div class="score bad">
+        <div class="score-num">14.1</div>
+        <div class="score-label">High risk</div>
+        <div class="bar"><span style="width:14.1%"></span></div>
+      </div>
+    </header>
+    <div class="metrics">
+      <div><span>Liquidity</span><strong>$2,813</strong></div>
+      <div><span>24h volume</span><strong>$47</strong></div>
+      <div><span>Price</span><strong>$0.000004</strong></div>
+      <div><span>1h / 24h</span><strong>+108.9% / +108.9%</strong></div>
+      <div><span>Age</span><strong>0.0h</strong></div>
+      <div><span>FDV</span><strong>$7,119</strong></div>
+    </div>
+    <ul class="flags"><li>⚠️ Liquidity under $5,000 ($2,813) — exit may be impossible</li><li>⚠️ Pool younger than 1 hour (0.04h)</li></ul>
+    <details>
+      <summary>Score breakdown — every point traced to its source value</summary>
+      <table>
+        <thead><tr><th>Component</th><th>Points</th><th>Input (sourced)</th><th>Formula</th></tr></thead>
+        <tbody>
+        <tr>
+          <td>Liquidity depth</td>
+          <td class="pts">5.6 / 25</td>
+          <td>reserve_in_usd = $2,813</td>
+          <td class="formula">25 × clamp(log10(liquidity / $1,000) / 2, 0, 1)</td>
+        </tr>
+        <tr>
+          <td>Pool age</td>
+          <td class="pts">0 / 15</td>
+          <td>pool age = 0.0h (created 2026-12-10T07:25:20Z)</td>
+          <td class="formula">15 × clamp(ageHours / 24, 0, 1)</td>
+        </tr>
+        <tr>
+          <td>Volume / liquidity flow</td>
+          <td class="pts">4 / 20</td>
+          <td>volume_h24 / liquidity = 0.02 ($47 / $2,813)</td>
+          <td class="formula">bands: &lt;0.05→4, &lt;0.2→12, &lt;1→20, &lt;3→16, &lt;8→8, ≥8→3 (wash-trading suspicion); capped at 4 when 24h volume &lt; $1,000</td>
+        </tr>
+        <tr>
+          <td>Price volatility</td>
+          <td class="pts">1 / 15</td>
+          <td>price change 1h = 108.922%, 24h = 108.922% (worst scaled move 108.9%, 24 txns/24h)</td>
+          <td class="formula">worst = max(|1h|, |24h|/4); bands: ≤5%→15, ≤15%→12, ≤30%→8, ≤60%→4, else→1; capped at 5 when &lt;10 txns/24h</td>
+        </tr>
+        <tr>
+          <td>Holder concentration</td>
+          <td class="pts">excluded</td>
+          <td>input unavailable from API</td>
+          <td class="formula">component excluded; total renormalized</td>
+        </tr>
+        <tr>
+          <td>Contract security flags</td>
+          <td class="pts">excluded</td>
+          <td>input unavailable from API</td>
+          <td class="formula">component excluded; total renormalized</td>
+        </tr></tbody>
+      </table>
+      <p class="coverage">Model coverage 75% — unavailable inputs are excluded and the total renormalized, never estimated.</p>
+    </details>
+    <p class="memo-link">📄 <a href="memos/sxsn-63CuDq.md">Full due-diligence memo (Markdown)</a></p>
+  </article>
+
+  <article class="card">
+    <header>
+      <div class="rank">#10</div>
+      <div class="title">
+        <h3>WEIRDCAT <span class="pair">WEIRDCAT / SOL</span></h3>
+        <p class="sub">Pump.fun · Solana · pool <code>G9xr8kTBJwM8ca1u5LXqHERXD9a72Kda86Xmufsb3s5f</code></p>
+      </div>
+      <div class="score bad">
+        <div class="score-num">12.8</div>
+        <div class="score-label">High risk</div>
+        <div class="bar"><span style="width:12.8%"></span></div>
+      </div>
+    </header>
+    <div class="metrics">
+      <div><span>Liquidity</span><strong>$2,313</strong></div>
+      <div><span>24h volume</span><strong>$31</strong></div>
+      <div><span>Price</span><strong>$0.000003</strong></div>
+      <div><span>1h / 24h</span><strong>+70.7% / +70.7%</strong></div>
+      <div><span>Age</span><strong>0.0h</strong></div>
+      <div><span>FDV</span><strong>$5,852</strong></div>
+    </div>
+    <ul class="flags"><li>⚠️ Liquidity under $5,000 ($2,313) — exit may be impossible</li><li>⚠️ Pool younger than 1 hour (0.02h)</li><li>⚠️ Fewer than 10 transactions in 24h — no real market yet</li></ul>
+    <details>
+      <summary>Score breakdown — every point traced to its source value</summary>
+      <table>
+        <thead><tr><th>Component</th><th>Points</th><th>Input (sourced)</th><th>Formula</th></tr></thead>
+        <tbody>
+        <tr>
+          <td>Liquidity depth</td>
+          <td class="pts">4.6 / 25</td>
+          <td>reserve_in_usd = $2,313</td>
+          <td class="formula">25 × clamp(log10(liquidity / $1,000) / 2, 0, 1)</td>
+        </tr>
+        <tr>
+          <td>Pool age</td>
+          <td class="pts">0 / 15</td>
+          <td>pool age = 0.0h (created 2026-12-10T07:26:36Z)</td>
+          <td class="formula">15 × clamp(ageHours / 24, 0, 1)</td>
+        </tr>
+        <tr>
+          <td>Volume / liquidity flow</td>
+          <td class="pts">4 / 20</td>
+          <td>volume_h24 / liquidity = 0.01 ($31 / $2,313)</td>
+          <td class="formula">bands: &lt;0.05→4, &lt;0.2→12, &lt;1→20, &lt;3→16, &lt;8→8, ≥8→3 (wash-trading suspicion); capped at 4 when 24h volume &lt; $1,000</td>
+        </tr>
+        <tr>
+          <td>Price volatility</td>
+          <td class="pts">1 / 15</td>
+          <td>price change 1h = 70.727%, 24h = 70.727% (worst scaled move 70.7%, 8 txns/24h)</td>
+          <td class="formula">worst = max(|1h|, |24h|/4); bands: ≤5%→15, ≤15%→12, ≤30%→8, ≤60%→4, else→1; capped at 5 when &lt;10 txns/24h</td>
+        </tr>
+        <tr>
+          <td>Holder concentration</td>
+          <td class="pts">excluded</td>
+          <td>input unavailable from API</td>
+          <td class="formula">component excluded; total renormalized</td>
+        </tr>
+        <tr>
+          <td>Contract security flags</td>
+          <td class="pts">excluded</td>
+          <td>input unavailable from API</td>
+          <td class="formula">component excluded; total renormalized</td>
+        </tr></tbody>
+      </table>
+      <p class="coverage">Model coverage 75% — unavailable inputs are excluded and the total renormalized, never estimated.</p>
+    </details>
+    <p class="memo-link">📄 <a href="memos/weirdcat-3dwoC3.md">Full due-diligence memo (Markdown)</a></p>
   </article>
   <footer>
     <p>Data provided by <a href="https://www.coingecko.com/en/api" rel="noopener">CoinGecko</a> (onchain DEX data powered by GeckoTerminal). Solana network id: <code>solana</code>.</p>
