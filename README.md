@@ -4,6 +4,8 @@ An autonomous agent that scouts newly created Solana DEX pools, scores each one 
 
 Built for the **Superteam Earn × CoinGecko "Long Tail" hackathon — AI Agents track**. Data provided by [CoinGecko](https://www.coingecko.com/en/api).
 
+**Live demo:** https://mzyttkx.github.io/solana-new-pool-scout/ (dashboard generated from bundled demo fixtures, clearly labeled; run with a CoinGecko API key for live results)
+
 ![Dashboard](screenshots/dashboard-top.png)
 
 ## What it does
