@@ -1,0 +1,520 @@
+{
+  "_demo_note": "DEMO DATA — recorded sample shaped exactly like the CoinGecko onchain API response. Token names and addresses are illustrative. Run without --demo and with a real COINGECKO_API_KEY for live data.",
+  "_recorded_at": "2026-12-10T06:00:00.000Z",
+  "data": [
+    {
+      "attributes": {
+        "address": "PoolScoutA1111111111111111111111111111111",
+        "base_token_price_quote_token": "0.00003634",
+        "base_token_price_usd": "0.004812",
+        "fdv_usd": "4812000",
+        "market_cap_usd": "3905000",
+        "name": "ORBIT / SOL",
+        "pool_created_at": "2026-12-09T08:15:00.000Z",
+        "price_change_percentage": {
+          "h1": "2.4",
+          "h24": "18.6"
+        },
+        "quote_token_price_base_token": "27518.6",
+        "quote_token_price_usd": "132.40",
+        "reserve_in_usd": "184250.55",
+        "transactions": {
+          "h24": {
+            "buyers": 301,
+            "buys": 412,
+            "sellers": 268,
+            "sells": 356
+          }
+        },
+        "volume_usd": {
+          "h24": "96240.10"
+        }
+      },
+      "id": "solana_PoolScoutA1111111111111111111111111111111",
+      "relationships": {
+        "base_token": {
+          "data": {
+            "id": "solana_TokenOrbit111111111111111111111111111111",
+            "type": "token"
+          }
+        },
+        "dex": {
+          "data": {
+            "id": "raydium",
+            "type": "dex"
+          }
+        },
+        "quote_token": {
+          "data": {
+            "id": "solana_So11111111111111111111111111111111111111112",
+            "type": "token"
+          }
+        }
+      },
+      "type": "pool"
+    },
+    {
+      "attributes": {
+        "address": "PoolScoutB2222222222222222222222222222222",
+        "base_token_price_usd": "0.000921",
+        "fdv_usd": "921000",
+        "market_cap_usd": null,
+        "name": "KELP / SOL",
+        "pool_created_at": "2026-12-10T02:40:00.000Z",
+        "price_change_percentage": {
+          "h1": "-6.8",
+          "h24": "-22.4"
+        },
+        "quote_token_price_usd": "132.40",
+        "reserve_in_usd": "38920.00",
+        "transactions": {
+          "h24": {
+            "buyers": 140,
+            "buys": 188,
+            "sellers": 152,
+            "sells": 201
+          }
+        },
+        "volume_usd": {
+          "h24": "18450.75"
+        }
+      },
+      "id": "solana_PoolScoutB2222222222222222222222222222222",
+      "relationships": {
+        "base_token": {
+          "data": {
+            "id": "solana_TokenKelp2222222222222222222222222222222",
+            "type": "token"
+          }
+        },
+        "dex": {
+          "data": {
+            "id": "orca",
+            "type": "dex"
+          }
+        },
+        "quote_token": {
+          "data": {
+            "id": "solana_So11111111111111111111111111111111111111112",
+            "type": "token"
+          }
+        }
+      },
+      "type": "pool"
+    },
+    {
+      "attributes": {
+        "address": "PoolScoutC3333333333333333333333333333333",
+        "base_token_price_usd": "0.000118",
+        "fdv_usd": "118000",
+        "market_cap_usd": null,
+        "name": "MOONCAT / SOL",
+        "pool_created_at": "2026-12-10T05:32:00.000Z",
+        "price_change_percentage": {
+          "h1": "142.0",
+          "h24": "486.0"
+        },
+        "quote_token_price_usd": "132.40",
+        "reserve_in_usd": "2140.30",
+        "transactions": {
+          "h24": {
+            "buyers": 402,
+            "buys": 905,
+            "sellers": 388,
+            "sells": 870
+          }
+        },
+        "volume_usd": {
+          "h24": "39880.00"
+        }
+      },
+      "id": "solana_PoolScoutC3333333333333333333333333333333",
+      "relationships": {
+        "base_token": {
+          "data": {
+            "id": "solana_TokenMooncat333333333333333333333333333",
+            "type": "token"
+          }
+        },
+        "dex": {
+          "data": {
+            "id": "pump-fun",
+            "type": "dex"
+          }
+        },
+        "quote_token": {
+          "data": {
+            "id": "solana_So11111111111111111111111111111111111111112",
+            "type": "token"
+          }
+        }
+      },
+      "type": "pool"
+    },
+    {
+      "attributes": {
+        "address": "PoolScoutD4444444444444444444444444444444",
+        "base_token_price_usd": "0.0521",
+        "fdv_usd": "5210000",
+        "market_cap_usd": "4980000",
+        "name": "LEDGERX / SOL",
+        "pool_created_at": "2026-12-08T19:05:00.000Z",
+        "price_change_percentage": {
+          "h1": "0.8",
+          "h24": "4.2"
+        },
+        "quote_token_price_usd": "132.40",
+        "reserve_in_usd": "412600.90",
+        "transactions": {
+          "h24": {
+            "buyers": 470,
+            "buys": 640,
+            "sellers": 431,
+            "sells": 588
+          }
+        },
+        "volume_usd": {
+          "h24": "128300.00"
+        }
+      },
+      "id": "solana_PoolScoutD4444444444444444444444444444444",
+      "relationships": {
+        "base_token": {
+          "data": {
+            "id": "solana_TokenLedgerx444444444444444444444444444",
+            "type": "token"
+          }
+        },
+        "dex": {
+          "data": {
+            "id": "meteora",
+            "type": "dex"
+          }
+        },
+        "quote_token": {
+          "data": {
+            "id": "solana_So11111111111111111111111111111111111111112",
+            "type": "token"
+          }
+        }
+      },
+      "type": "pool"
+    },
+    {
+      "attributes": {
+        "address": "PoolScoutE5555555555555555555555555555555",
+        "base_token_price_usd": "0.000342",
+        "fdv_usd": "342000",
+        "market_cap_usd": null,
+        "name": "TURBOFROG / SOL",
+        "pool_created_at": "2026-12-10T00:12:00.000Z",
+        "price_change_percentage": {
+          "h1": "-31.5",
+          "h24": "96.0"
+        },
+        "quote_token_price_usd": "132.40",
+        "reserve_in_usd": "8740.60",
+        "transactions": {
+          "h24": {
+            "buyers": 355,
+            "buys": 730,
+            "sellers": 360,
+            "sells": 765
+          }
+        },
+        "volume_usd": {
+          "h24": "61200.00"
+        }
+      },
+      "id": "solana_PoolScoutE5555555555555555555555555555555",
+      "relationships": {
+        "base_token": {
+          "data": {
+            "id": "solana_TokenTurbofrog555555555555555555555555555",
+            "type": "token"
+          }
+        },
+        "dex": {
+          "data": {
+            "id": "raydium",
+            "type": "dex"
+          }
+        },
+        "quote_token": {
+          "data": {
+            "id": "solana_So11111111111111111111111111111111111111112",
+            "type": "token"
+          }
+        }
+      },
+      "type": "pool"
+    },
+    {
+      "attributes": {
+        "address": "PoolScoutF6666666666666666666666666666666",
+        "base_token_price_usd": "0.0117",
+        "fdv_usd": "1170000",
+        "market_cap_usd": "1040000",
+        "name": "HARVEST / SOL",
+        "pool_created_at": "2026-12-09T14:48:00.000Z",
+        "price_change_percentage": {
+          "h1": "1.1",
+          "h24": "-3.9"
+        },
+        "quote_token_price_usd": "132.40",
+        "reserve_in_usd": "96500.25",
+        "transactions": {
+          "h24": {
+            "buyers": 168,
+            "buys": 210,
+            "sellers": 151,
+            "sells": 196
+          }
+        },
+        "volume_usd": {
+          "h24": "21300.40"
+        }
+      },
+      "id": "solana_PoolScoutF6666666666666666666666666666666",
+      "relationships": {
+        "base_token": {
+          "data": {
+            "id": "solana_TokenHarvest666666666666666666666666666",
+            "type": "token"
+          }
+        },
+        "dex": {
+          "data": {
+            "id": "orca",
+            "type": "dex"
+          }
+        },
+        "quote_token": {
+          "data": {
+            "id": "solana_So11111111111111111111111111111111111111112",
+            "type": "token"
+          }
+        }
+      },
+      "type": "pool"
+    },
+    {
+      "attributes": {
+        "address": "PoolScoutG7777777777777777777777777777777",
+        "base_token_price_usd": "0.0000091",
+        "fdv_usd": "9100",
+        "market_cap_usd": null,
+        "name": "GHOSTPUP / SOL",
+        "pool_created_at": "2026-12-10T05:57:00.000Z",
+        "price_change_percentage": {
+          "h1": "0.0",
+          "h24": "0.0"
+        },
+        "quote_token_price_usd": "132.40",
+        "reserve_in_usd": "310.00",
+        "transactions": {
+          "h24": {
+            "buyers": 3,
+            "buys": 3,
+            "sellers": 1,
+            "sells": 1
+          }
+        },
+        "volume_usd": {
+          "h24": "125.00"
+        }
+      },
+      "id": "solana_PoolScoutG7777777777777777777777777777777",
+      "relationships": {
+        "base_token": {
+          "data": {
+            "id": "solana_TokenGhostpup777777777777777777777777777",
+            "type": "token"
+          }
+        },
+        "dex": {
+          "data": {
+            "id": "pump-fun",
+            "type": "dex"
+          }
+        },
+        "quote_token": {
+          "data": {
+            "id": "solana_So11111111111111111111111111111111111111112",
+            "type": "token"
+          }
+        }
+      },
+      "type": "pool"
+    },
+    {
+      "attributes": {
+        "address": "PoolScoutH8888888888888888888888888888888",
+        "base_token_price_usd": "0.00264",
+        "fdv_usd": "2640000",
+        "market_cap_usd": "2210000",
+        "name": "VECTOR / SOL",
+        "pool_created_at": "2026-12-09T22:20:00.000Z",
+        "price_change_percentage": {
+          "h1": "-2.2",
+          "h24": "11.3"
+        },
+        "quote_token_price_usd": "132.40",
+        "reserve_in_usd": "154800.00",
+        "transactions": {
+          "h24": {
+            "buyers": 244,
+            "buys": 320,
+            "sellers": 229,
+            "sells": 299
+          }
+        },
+        "volume_usd": {
+          "h24": "40200.00"
+        }
+      },
+      "id": "solana_PoolScoutH8888888888888888888888888888888",
+      "relationships": {
+        "base_token": {
+          "data": {
+            "id": "solana_TokenVector88888888888888888888888888888",
+            "type": "token"
+          }
+        },
+        "dex": {
+          "data": {
+            "id": "meteora",
+            "type": "dex"
+          }
+        },
+        "quote_token": {
+          "data": {
+            "id": "solana_So11111111111111111111111111111111111111112",
+            "type": "token"
+          }
+        }
+      },
+      "type": "pool"
+    }
+  ],
+  "included": [
+    {
+      "attributes": {
+        "address": "TokenOrbit111111111111111111111111111111",
+        "decimals": 6,
+        "name": "Orbit Protocol",
+        "symbol": "ORBIT"
+      },
+      "id": "solana_TokenOrbit111111111111111111111111111111",
+      "type": "token"
+    },
+    {
+      "attributes": {
+        "address": "TokenKelp2222222222222222222222222222222",
+        "decimals": 9,
+        "name": "Kelp Finance",
+        "symbol": "KELP"
+      },
+      "id": "solana_TokenKelp2222222222222222222222222222222",
+      "type": "token"
+    },
+    {
+      "attributes": {
+        "address": "TokenMooncat333333333333333333333333333",
+        "decimals": 6,
+        "name": "Mooncat",
+        "symbol": "MOONCAT"
+      },
+      "id": "solana_TokenMooncat333333333333333333333333333",
+      "type": "token"
+    },
+    {
+      "attributes": {
+        "address": "TokenLedgerx444444444444444444444444444",
+        "decimals": 6,
+        "name": "LedgerX",
+        "symbol": "LEDGERX"
+      },
+      "id": "solana_TokenLedgerx444444444444444444444444444",
+      "type": "token"
+    },
+    {
+      "attributes": {
+        "address": "TokenTurbofrog555555555555555555555555555",
+        "decimals": 6,
+        "name": "Turbo Frog",
+        "symbol": "TURBOFROG"
+      },
+      "id": "solana_TokenTurbofrog555555555555555555555555555",
+      "type": "token"
+    },
+    {
+      "attributes": {
+        "address": "TokenHarvest666666666666666666666666666",
+        "decimals": 9,
+        "name": "Harvest Yield",
+        "symbol": "HARVEST"
+      },
+      "id": "solana_TokenHarvest666666666666666666666666666",
+      "type": "token"
+    },
+    {
+      "attributes": {
+        "address": "TokenGhostpup777777777777777777777777777",
+        "decimals": 6,
+        "name": "Ghost Pup",
+        "symbol": "GHOSTPUP"
+      },
+      "id": "solana_TokenGhostpup777777777777777777777777777",
+      "type": "token"
+    },
+    {
+      "attributes": {
+        "address": "TokenVector88888888888888888888888888888",
+        "decimals": 6,
+        "name": "Vector AI",
+        "symbol": "VECTOR"
+      },
+      "id": "solana_TokenVector88888888888888888888888888888",
+      "type": "token"
+    },
+    {
+      "attributes": {
+        "address": "So11111111111111111111111111111111111111112",
+        "decimals": 9,
+        "name": "Wrapped SOL",
+        "symbol": "SOL"
+      },
+      "id": "solana_So11111111111111111111111111111111111111112",
+      "type": "token"
+    },
+    {
+      "attributes": {
+        "name": "Raydium"
+      },
+      "id": "raydium",
+      "type": "dex"
+    },
+    {
+      "attributes": {
+        "name": "Orca"
+      },
+      "id": "orca",
+      "type": "dex"
+    },
+    {
+      "attributes": {
+        "name": "Meteora"
+      },
+      "id": "meteora",
+      "type": "dex"
+    },
+    {
+      "attributes": {
+        "name": "Pump.fun"
+      },
+      "id": "pump-fun",
+      "type": "dex"
+    }
+  ]
+}

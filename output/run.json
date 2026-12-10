@@ -1,0 +1,171 @@
+{
+  "generatedAt": "2026-12-10T06:00:00.000Z",
+  "mode": "demo",
+  "demo": true,
+  "sources": {
+    "pools": {
+      "endpoint": "GET /onchain/networks/solana/new_pools?include=base_token,quote_token,dex",
+      "url": "fixtures/new_pools.json (DEMO DATA)",
+      "fetchedAt": "2026-12-10T06:00:00.000Z",
+      "mode": "demo"
+    }
+  },
+  "pools": [
+    {
+      "symbol": "LEDGERX",
+      "tokenAddress": "TokenLedgerx444444444444444444444444444",
+      "poolAddress": "PoolScoutD4444444444444444444444444444444",
+      "dex": "Meteora",
+      "score": 100,
+      "label": "Lower risk",
+      "coveragePct": 100,
+      "flags": [],
+      "memo": "memos/ledgerx-TokenL.md",
+      "infoSource": {
+        "endpoint": "GET /onchain/networks/solana/tokens/TokenLedgerx444444444444444444444444444/info",
+        "url": "fixtures/token_info.json (DEMO DATA)",
+        "fetchedAt": "2026-12-10T06:00:00.000Z",
+        "mode": "demo"
+      }
+    },
+    {
+      "symbol": "ORBIT",
+      "tokenAddress": "TokenOrbit111111111111111111111111111111",
+      "poolAddress": "PoolScoutA1111111111111111111111111111111",
+      "dex": "Raydium",
+      "score": 98.6,
+      "label": "Lower risk",
+      "coveragePct": 100,
+      "flags": [],
+      "memo": "memos/orbit-TokenO.md",
+      "infoSource": {
+        "endpoint": "GET /onchain/networks/solana/tokens/TokenOrbit111111111111111111111111111111/info",
+        "url": "fixtures/token_info.json (DEMO DATA)",
+        "fetchedAt": "2026-12-10T06:00:00.000Z",
+        "mode": "demo"
+      }
+    },
+    {
+      "symbol": "HARVEST",
+      "tokenAddress": "TokenHarvest666666666666666666666666666",
+      "poolAddress": "PoolScoutF6666666666666666666666666666666",
+      "dex": "Orca",
+      "score": 90.3,
+      "label": "Lower risk",
+      "coveragePct": 100,
+      "flags": [],
+      "memo": "memos/harvest-TokenH.md",
+      "infoSource": {
+        "endpoint": "GET /onchain/networks/solana/tokens/TokenHarvest666666666666666666666666666/info",
+        "url": "fixtures/token_info.json (DEMO DATA)",
+        "fetchedAt": "2026-12-10T06:00:00.000Z",
+        "mode": "demo"
+      }
+    },
+    {
+      "symbol": "VECTOR",
+      "tokenAddress": "TokenVector88888888888888888888888888888",
+      "poolAddress": "PoolScoutH8888888888888888888888888888888",
+      "dex": "Meteora",
+      "score": 85.8,
+      "label": "Lower risk",
+      "coveragePct": 100,
+      "flags": [],
+      "memo": "memos/vector-TokenV.md",
+      "infoSource": {
+        "endpoint": "GET /onchain/networks/solana/tokens/TokenVector88888888888888888888888888888/info",
+        "url": "fixtures/token_info.json (DEMO DATA)",
+        "fetchedAt": "2026-12-10T06:00:00.000Z",
+        "mode": "demo"
+      }
+    },
+    {
+      "symbol": "KELP",
+      "tokenAddress": "TokenKelp2222222222222222222222222222222",
+      "poolAddress": "PoolScoutB2222222222222222222222222222222",
+      "dex": "Orca",
+      "score": 68,
+      "label": "Moderate risk",
+      "coveragePct": 100,
+      "flags": [
+        "Freeze authority still active — wallets can be frozen"
+      ],
+      "memo": "memos/kelp-TokenK.md",
+      "infoSource": {
+        "endpoint": "GET /onchain/networks/solana/tokens/TokenKelp2222222222222222222222222222222/info",
+        "url": "fixtures/token_info.json (DEMO DATA)",
+        "fetchedAt": "2026-12-10T06:00:00.000Z",
+        "mode": "demo"
+      }
+    },
+    {
+      "symbol": "TURBOFROG",
+      "tokenAddress": "TokenTurbofrog555555555555555555555555555",
+      "poolAddress": "PoolScoutE5555555555555555555555555555555",
+      "dex": "Raydium",
+      "score": 36.4,
+      "label": "Elevated risk",
+      "coveragePct": 100,
+      "flags": [
+        "Top-10 holders control 57.3% of supply",
+        "Mint authority still active — supply can be inflated"
+      ],
+      "memo": "memos/turbofrog-TokenT.md",
+      "infoSource": {
+        "endpoint": "GET /onchain/networks/solana/tokens/TokenTurbofrog555555555555555555555555555/info",
+        "url": "fixtures/token_info.json (DEMO DATA)",
+        "fetchedAt": "2026-12-10T06:00:00.000Z",
+        "mode": "demo"
+      }
+    },
+    {
+      "symbol": "MOONCAT",
+      "tokenAddress": "TokenMooncat333333333333333333333333333",
+      "poolAddress": "PoolScoutC3333333333333333333333333333333",
+      "dex": "Pump.fun",
+      "score": 14.4,
+      "label": "High risk",
+      "coveragePct": 100,
+      "flags": [
+        "Liquidity under $5,000 ($2,140) — exit may be impossible",
+        "Pool younger than 1 hour (0.47h)",
+        "Volume/liquidity ratio 18.6× — possible wash trading",
+        "Top-10 holders control 68.9% of supply",
+        "Mint authority still active — supply can be inflated",
+        "Freeze authority still active — wallets can be frozen"
+      ],
+      "memo": "memos/mooncat-TokenM.md",
+      "infoSource": {
+        "endpoint": "GET /onchain/networks/solana/tokens/TokenMooncat333333333333333333333333333/info",
+        "url": "fixtures/token_info.json (DEMO DATA)",
+        "fetchedAt": "2026-12-10T06:00:00.000Z",
+        "mode": "demo"
+      }
+    },
+    {
+      "symbol": "GHOSTPUP",
+      "tokenAddress": "TokenGhostpup777777777777777777777777777",
+      "poolAddress": "PoolScoutG7777777777777777777777777777777",
+      "dex": "Pump.fun",
+      "score": 9,
+      "label": "High risk",
+      "coveragePct": 100,
+      "flags": [
+        "Liquidity under $5,000 ($310) — exit may be impossible",
+        "Pool younger than 1 hour (0.05h)",
+        "Top-10 holders control 97.5% of supply",
+        "Mint authority still active — supply can be inflated",
+        "Freeze authority still active — wallets can be frozen",
+        "Flagged as honeypot — sells may be blocked",
+        "Fewer than 10 transactions in 24h — no real market yet"
+      ],
+      "memo": "memos/ghostpup-TokenG.md",
+      "infoSource": {
+        "endpoint": "GET /onchain/networks/solana/tokens/TokenGhostpup777777777777777777777777777/info",
+        "url": "fixtures/token_info.json (DEMO DATA)",
+        "fetchedAt": "2026-12-10T06:00:00.000Z",
+        "mode": "demo"
+      }
+    }
+  ]
+}
